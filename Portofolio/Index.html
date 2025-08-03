@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio | Bima Kurnia Sandi</title>
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <style>
+      :root {
+        --primary-color: #2c3e50;
+        --secondary-color: #3498db;
+        --accent-color: #2980b9;
+        --light-color: #ecf0f1;
+        --dark-color: #1a252f;
+        --text-color: #333;
+        --text-light: #7f8c8d;
+        --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        --transition: all 0.3s ease;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        line-height: 1.6;
+        color: var(--text-color);
+        background-color: #fff;
+        overflow-x: hidden;
+      }
+
+      /* Header & Navigation */
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+        background-color: rgba(255, 255, 255, 0.95);
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 5%;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--primary-color);
+        text-decoration: none;
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+      }
+
+      .nav-links li {
+        margin-left: 2rem;
+      }
+
+      .nav-links a {
+        color: var(--primary-color);
+        text-decoration: none;
+        font-weight: 500;
+        transition: var(--transition);
+        position: relative;
+        padding: 0.5rem 0;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: var(--secondary-color);
+        transition: var(--transition);
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      .nav-links a:hover {
+        color: var(--secondary-color);
+      }
+
+      .hamburger {
+        display: none;
+        cursor: pointer;
+      }
+
+      .hamburger div {
+        width: 25px;
+        height: 3px;
+        background-color: var(--primary-color);
+        margin: 5px;
+        transition: var(--transition);
+      }
+
+      /* Hero Section */
+      #beranda {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        background: linear-gradient(
+            rgba(44, 62, 80, 0.9),
+            rgba(44, 62, 80, 0.9)
+          ),
+          url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80")
+            no-repeat center center/cover;
+        color: white;
+        padding: 0 2rem;
+      }
+
+      .hero-content h1 {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+        font-weight: 700;
+      }
+
+      .hero-content p {
+        font-size: 1.5rem;
+        margin-bottom: 2rem;
+        color: var(--light-color);
+      }
+
+      .typewriter {
+        color: var(--secondary-color);
+        font-weight: 600;
+      }
+
+      .cta-button {
+        display: inline-block;
+        background-color: var(--secondary-color);
+        color: white;
+        padding: 0.8rem 2rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: var(--transition);
+        border: 2px solid var(--secondary-color);
+        margin-top: 1rem;
+      }
+
+      .cta-button:hover {
+        background-color: transparent;
+        color: var(--secondary-color);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Sections Common Styles */
+      section {
+        padding: 6rem 5%;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      section h2 {
+        font-size: 2.5rem;
+        margin-bottom: 3rem;
+        text-align: center;
+        color: var(--primary-color);
+        position: relative;
+      }
+
+      section h2::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 4px;
+        background-color: var(--secondary-color);
+        border-radius: 2px;
+      }
+
+      /* About Section */
+      #tentang {
+        background-color: var(--light-color);
+      }
+
+      .about-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 3rem;
+      }
+
+      .about-img {
+        flex: 1;
+        min-width: 300px;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+
+      .about-img img {
+        width: 100%;
+        height: auto;
+        display: block;
+        transition: var(--transition);
+      }
+
+      .about-img:hover img {
+        transform: scale(1.05);
+      }
+
+      .about-text {
+        flex: 1;
+        min-width: 300px;
+      }
+
+      .about-text h3 {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+        color: var(--primary-color);
+      }
+
+      .about-text p {
+        margin-bottom: 1.5rem;
+        color: var(--text-light);
+      }
+
+      .skills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+
+      .skill {
+        background-color: var(--secondary-color);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        transition: var(--transition);
+      }
+
+      .skill:hover {
+        background-color: var(--accent-color);
+        transform: translateY(-3px);
+      }
+
+      /* Projects Section */
+      .projects-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+      }
+
+      .project-card {
+        background-color: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+      }
+
+      .project-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      .project-img {
+        height: 200px;
+        overflow: hidden;
+      }
+
+      .project-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: var(--transition);
+      }
+
+      .project-card:hover .project-img img {
+        transform: scale(1.1);
+      }
+
+      .project-content {
+        padding: 1.5rem;
+      }
+
+      .project-content h3 {
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+        color: var(--primary-color);
+      }
+
+      .project-content p {
+        color: var(--text-light);
+        margin-bottom: 1rem;
+      }
+
+      .project-links {
+        display: flex;
+        gap: 1rem;
+      }
+
+      .project-link {
+        display: inline-block;
+        padding: 0.5rem 1rem;
+        border-radius: 5px;
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: var(--transition);
+      }
+
+      .demo {
+        background-color: var(--secondary-color);
+        color: white;
+      }
+
+      .code {
+        background-color: transparent;
+        color: var(--secondary-color);
+        border: 1px solid var(--secondary-color);
+      }
+
+      .demo:hover {
+        background-color: var(--accent-color);
+      }
+
+      .code:hover {
+        background-color: var(--secondary-color);
+        color: white;
+      }
+
+      /* Contact Section */
+      #kontak {
+        background-color: var(--light-color);
+      }
+
+      .contact-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 3rem;
+      }
+
+      .contact-form {
+        flex: 1;
+        min-width: 300px;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-family: "Poppins", sans-serif;
+        transition: var(--transition);
+      }
+
+      .form-control:focus {
+        outline: none;
+        border-color: var(--secondary-color);
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+      }
+
+      textarea.form-control {
+        min-height: 150px;
+        resize: vertical;
+      }
+
+      .submit-btn {
+        background-color: var(--secondary-color);
+        color: white;
+        border: none;
+        padding: 0.8rem 2rem;
+        border-radius: 50px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: var(--transition);
+        display: inline-block;
+      }
+
+      .submit-btn:hover {
+        background-color: var(--accent-color);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .contact-info {
+        flex: 1;
+        min-width: 300px;
+      }
+
+      .contact-info h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+        color: var(--primary-color);
+      }
+
+      .contact-details {
+        margin-bottom: 2rem;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1rem;
+      }
+
+      .contact-item i {
+        width: 40px;
+        height: 40px;
+        background-color: var(--secondary-color);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 1rem;
+        transition: var(--transition);
+      }
+
+      .contact-item:hover i {
+        background-color: var(--accent-color);
+        transform: scale(1.1);
+      }
+
+      .social-links {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+
+      .social-link {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: var(--primary-color);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: var(--transition);
+      }
+
+      .social-link:hover {
+        background-color: var(--secondary-color);
+        transform: translateY(-5px);
+      }
+
+      /* Footer */
+      footer {
+        background-color: var(--dark-color);
+        color: white;
+        text-align: center;
+        padding: 2rem;
+        margin-top: 3rem;
+      }
+
+      .footer-content p {
+        margin-bottom: 1rem;
+      }
+
+      .back-to-top {
+        display: inline-block;
+        width: 40px;
+        height: 40px;
+        background-color: var(--secondary-color);
+        color: white;
+        border-radius: 50%;
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        opacity: 0;
+        visibility: hidden;
+        transition: var(--transition);
+        z-index: 999;
+      }
+
+      .back-to-top.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .back-to-top:hover {
+        background-color: var(--accent-color);
+        transform: translateY(-5px);
+      }
+
+      /* Responsive Styles */
+      @media screen and (max-width: 768px) {
+        .nav-links {
+          position: absolute;
+          right: 0;
+          top: 70px;
+          background-color: white;
+          width: 100%;
+          flex-direction: column;
+          align-items: center;
+          padding: 2rem 0;
+          clip-path: circle(0px at 90% -10%);
+          transition: all 0.5s ease-out;
+          box-shadow: var(--shadow);
+        }
+
+        .nav-links.active {
+          clip-path: circle(1000px at 90% -10%);
+        }
+
+        .nav-links li {
+          margin: 1rem 0;
+        }
+
+        .hamburger {
+          display: block;
+        }
+
+        .hamburger.active div:nth-child(1) {
+          transform: rotate(-45deg) translate(-5px, 6px);
+        }
+
+        .hamburger.active div:nth-child(2) {
+          opacity: 0;
+        }
+
+        .hamburger.active div:nth-child(3) {
+          transform: rotate(45deg) translate(-5px, -6px);
+        }
+
+        .hero-content h1 {
+          font-size: 2.5rem;
+        }
+
+        .hero-content p {
+          font-size: 1.2rem;
+        }
+
+        section h2 {
+          font-size: 2rem;
+        }
+
+        .about-container,
+        .contact-container {
+          flex-direction: column;
+        }
+
+        .projects-container {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Animation Classes */
+      .fade-in {
+        animation: fadeIn 1s ease-in;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .slide-up {
+        animation: slideUp 1s ease-out;
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header dan Navigasi -->
+    <header>
+      <nav>
+        <a href="#beranda" class="logo">Beema<span></span></a>
+        <ul class="nav-links">
+          <li><a href="#beranda">Beranda</a></li>
+          <li><a href="#tentang">Tentang</a></li>
+          <li><a href="#proyek">Proyek</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+        <div class="hamburger">
+          <div></div>
+          <div></div>
+          <div></div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Section Beranda -->
+    <section id="beranda">
+      <div class="hero-content">
+        <h1 class="slide-up">Halo, Saya <span class="typewriter"></span></h1>
+        <p class="slide-up">Web Developer & Tech Enthusiast</p>
+        <a href="#kontak" class="cta-button slide-up">Hubungi Saya</a>
+      </div>
+    </section>
+
+    <!-- Section Tentang Saya -->
+    <section id="tentang" data-aos="fade-up">
+      <h2>Tentang Saya</h2>
+      <div class="about-container">
+        <div class="about-img" data-aos="fade-right">
+          <img src="Beema.jpg" alt="Foto Profil Bima" />
+        </div>
+        <div class="about-text" data-aos="fade-left">
+          <h3>Mahasiswa Teknik Informatika</h3>
+          <p>
+            Saya adalah mahasiswa Teknik Informatika yang senang mengembangkan
+            sistem digital dan website. Pengalaman saya mencakup pembuatan
+            aplikasi web dengan HTML, CSS, PHP, dan lainnya.
+          </p>
+          <p>
+            Saya memiliki passion untuk menciptakan solusi digital yang indah
+            dan fungsional. Selalu ingin belajar teknologi baru dan meningkatkan
+            keterampilan pengembangan web.
+          </p>
+          <div class="skills">
+            <span class="skill">HTML</span>
+            <span class="skill">CSS</span>
+            <span class="skill">PHP</span>
+            <span class="skill">MySQL</span>
+            <span class="skill">Bootstrap</span>
+            <span class="skill">JavaScript</span>
+            <span class="skill">Laravel</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Proyek -->
+    <section id="proyek" data-aos="fade-up">
+      <h2>Proyek Saya</h2>
+      <div class="projects-container">
+        <div class="project-card" data-aos="zoom-in">
+          <div class="project-img">
+            <img
+              src="https://images.unsplash.com/photo-1551029506-0807df4e2031?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80"
+              alt="Perpustakaan Digital"
+            />
+          </div>
+          <div class="project-content">
+            <h3>Perpustakaan Digital</h3>
+            <p>
+              Sistem manajemen buku dan pengguna berbasis PHP & MySQL dengan
+              fitur peminjaman online dan pencarian buku.
+            </p>
+            <div class="project-links">
+              <a href="#" class="project-link demo">Demo</a>
+              <a href="#" class="project-link code">Kode</a>
+            </div>
+          </div>
+        </div>
+        <div class="project-card" data-aos="zoom-in" data-aos-delay="200">
+          <div class="project-img">
+            <img
+              src="https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80"
+              alt="Website Pribadi"
+            />
+          </div>
+          <div class="project-content">
+            <h3>Website Pribadi</h3>
+            <p>
+              Portfolio online dengan kontak dan tampilan responsif menggunakan
+              HTML, CSS, dan JavaScript modern.
+            </p>
+            <div class="project-links">
+              <a href="#" class="project-link demo">Demo</a>
+              <a href="#" class="project-link code">Kode</a>
+            </div>
+          </div>
+        </div>
+        <div class="project-card" data-aos="zoom-in" data-aos-delay="400">
+          <div class="project-img">
+            <img
+              src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80"
+              alt="Sistem E-Commerce"
+            />
+          </div>
+          <div class="project-content">
+            <h3>Sistem E-Commerce</h3>
+            <p>
+              Platform belanja online dengan keranjang belanja, pembayaran, dan
+              manajemen produk menggunakan Laravel.
+            </p>
+            <div class="project-links">
+              <a href="#" class="project-link demo">Demo</a>
+              <a href="#" class="project-link code">Kode</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Kontak -->
+    <section id="kontak" data-aos="fade-up">
+      <h2>Hubungi Saya</h2>
+      <div class="contact-container">
+        <div class="contact-form" data-aos="fade-right">
+          <form
+            id="contactForm"
+            action="https://formspree.io/f/YOUR_FORM_ID"
+            method="POST"
+          >
+            <div class="form-group">
+              <label for="name">Nama Anda</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                class="form-control"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Anda</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-control"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="message">Pesan Anda</label>
+              <textarea
+                id="message"
+                name="message"
+                class="form-control"
+                required
+              ></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Kirim Pesan</button>
+          </form>
+        </div>
+        <div class="contact-info" data-aos="fade-left">
+          <h3>Informasi Kontak</h3>
+          <div class="contact-details">
+            <div class="contact-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>Lampung, Indonesia</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-envelope"></i>
+              <span>bimakurniasandi23@gmail.com</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-phone"></i>
+              <span>0822 8067 8290</span>
+            </div>
+          </div>
+          <h3>Media Sosial</h3>
+          <div class="social-links">
+            <a
+              href="https://www.facebook.com/profile.php?id=100026731742016&mibextid=ZbWKwL"
+              target="_blank"
+              class="social-link"
+            >
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a
+              href="https://www.instagram.com/bmsndii?igshid=YzAwZjE1ZTI0Zg=="
+              target="_blank"
+              class="social-link"
+            >
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/bima-kurnia-sandi"
+              target="_blank"
+              class="social-link"
+            >
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a
+              href="https://www.tiktok.com/@beemmaa._?is_from_webapp=1&sender_device=pc"
+              target="_blank"
+              class="social-link"
+            >
+              <i class="fab fa-tiktok"></i>
+            </a>
+            <a
+              href="https://github.com/akun-anda"
+              target="_blank"
+              class="social-link"
+            >
+              <i class="fab fa-github"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <p>&copy; 2025 Bima Kurnia Sandi. All rights reserved.</p>
+        <p>
+          Dibuat dengan <i class="fas fa-heart" style="color: #e74c3c"></i> di
+          Lampung, Indonesia
+        </p>
+      </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#beranda" class="back-to-top">
+      <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script>
+      // Initialize AOS (Animate On Scroll)
+      AOS.init({
+        duration: 1000,
+        once: true,
+        easing: "ease-in-out",
+      });
+
+      // Typed.js for typing effect
+      document.addEventListener("DOMContentLoaded", function () {
+        var typed = new Typed(".typewriter", {
+          strings: ["Bima Kurnia Sandi", "Web Developer", "Tech Enthusiast"],
+          typeSpeed: 80,
+          backSpeed: 50,
+          loop: true,
+          showCursor: true,
+          cursorChar: "|",
+        });
+
+        // Mobile Navigation Toggle
+        const hamburger = document.querySelector(".hamburger");
+        const navLinks = document.querySelector(".nav-links");
+
+        hamburger.addEventListener("click", function () {
+          navLinks.classList.toggle("active");
+          hamburger.classList.toggle("active");
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll(".nav-links a").forEach((link) => {
+          link.addEventListener("click", () => {
+            navLinks.classList.remove("active");
+            hamburger.classList.remove("active");
+          });
+        });
+
+        // Smooth scrolling for all links
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+
+            const targetId = this.getAttribute("href");
+            const targetElement = document.querySelector(targetId);
+
+            window.scrollTo({
+              top: targetElement.offsetTop - 70,
+              behavior: "smooth",
+            });
+          });
+        });
+
+        // Back to top button
+        const backToTopButton = document.querySelector(".back-to-top");
+
+        window.addEventListener("scroll", function () {
+          if (window.pageYOffset > 300) {
+            backToTopButton.classList.add("active");
+          } else {
+            backToTopButton.classList.remove("active");
+          }
+        });
+
+        // Form submission
+        const contactForm = document.getElementById("contactForm");
+
+        if (contactForm) {
+          contactForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            // Get form data
+            const formData = new FormData(this);
+
+            // Here you would typically send the form data to a server
+            // For demo purposes, we'll just log it and show an alert
+            const formValues = Object.fromEntries(formData.entries());
+            console.log("Form submitted:", formValues);
+
+            alert(
+              "Terima kasih! Pesan Anda telah dikirim. Saya akan segera menghubungi Anda."
+            );
+            this.reset();
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
